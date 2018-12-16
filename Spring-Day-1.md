@@ -85,6 +85,45 @@ Spring offers four types of collection configuration elements
 * **set** : This helps in wiring a set of values but without any duplicates.
 * **map** : This can be used to inject a collection of name-value pairs where name and value can be of any type.
 * **props** : This can be used to inject a collection of name-value pairs where the name and value are both Strings.
+
+**Spring Collection List Injection**
+* Spring provides `<list>` tag to inject java `List `using spring application context XML. `<list>` is used within `<property>` or `<constructor-arg>`. To add values in the `List`, spring provides `<value>` that is nested within `<list>`.
+
+      `<property name="myList">`
+	  `<list>`
+	       `<value>List Value A</value>`
+	       `<value>List Value B</value>`
+	  `</list>`
+      `</property> `
+**Spring Collection Set Injection**
+* Spring provides `<set>` tag to inject java `Set `using spring application context XML. `<set>` is used within `<property>` or `<constructor-arg>`. To add values in the `Set`, spring provides `<value>` that is nested within `<set>`.
+      
+`<property name="mySet">`
+          `<set>`
+            `<value>Set Value A</value>`
+            `<value>Set Value B</value>`
+          `</set>`
+      `</property> `
+
+**Spring Collection Map Injection**
+* Spring provides `<map>` tag to inject java `Map` using spring application context XML. `<map>` is used within `<property>` or `<constructor-arg>`. To add values in the Map, spring provides `<entry>` that is nested within` <map>`.
+
+     ` <property name="myMap">`
+	 `<map>`
+            `<entry key="0" value="Map Value A"/>           `
+            `<entry key="1" value="Map Value B"/>`
+         `</map>`
+      `</property>` 
+
+**Spring Collection Properties Injection**
+* Spring provides `<props>` tag to inject java `Properties `using spring application context XML. `<props>` is used within `<property>` or `<constructor-arg>`. To add values in the Properties, spring provides `<prop>` that is nested within `<props>`.
+
+     ` <property name="myProp">`
+	`<props>`
+	    `<prop key="propKeyA">Prop Value A</prop>`
+	    `<prop key="propKeyB">Prop Value B</prop>`
+	`</props>`
+      `</property> `  
 ### Injecting null and empty string values
 *  `<property name = "fieldValue" value = ""/>`
 * `<property name = "fieldValue"><null/></property>`
