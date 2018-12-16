@@ -77,3 +77,14 @@ If you try to instantiate it, you will encounter the following error message.
 
 ### Injecting Inner Beans
 * inner beans are beans that are defined within the scope of another bean. Thus, a <bean/> element inside the <property/> or <constructor-arg/> elements is called inner bean
+
+###  Injecting Collection
+Spring offers four types of collection configuration elements
+
+* **list** : This helps in wiring ie injecting a list of values, allowing duplicates.
+* **set** : This helps in wiring a set of values but without any duplicates.
+* **map** : This can be used to inject a collection of name-value pairs where name and value can be of any type.
+* **props** : This can be used to inject a collection of name-value pairs where the name and value are both Strings.
+### Injecting null and empty string values
+*  `<property name = "fieldValue" value = ""/>`
+* `<property name = "fieldValue"><null/></property>`
