@@ -40,7 +40,7 @@ Spring Bean is nothing special, any object in the Spring framework that we initi
 * **XML Based Configuration** – By creating Spring Configuration XML file to configure the beans. If you are using Spring MVC framework, the xml based configuration can be loaded automatically by writing some boiler plate code in web.xml file.
 * **Java Based Configuration** – Starting from Spring 3.0, we can configure Spring beans using java programs. Some important annotations used for java based configuration are `@Configuration`, `@ComponentScan` and `@Bean`.
 
-## Define setup and teardown for a bean
+## Define setup and teardown for a bean: AbstractApplicationContext 
 **Class**
 1. InitializingBean 
 2. DisposableBean 
@@ -48,3 +48,32 @@ Spring Bean is nothing special, any object in the Spring framework that we initi
 **XML**
 1. init-method
 2. destroy-method
+
+## Inheritance
+`<bean id="beanId" parent="parentBeanId">`
+
+In Spring, the inheritance is supported in bean configuration for a bean to share common values, properties or configurations.
+
+A child bean or inherited bean can inherit its parent bean configurations, properties and some attributes. In additional, the child beans are allow to override the inherited value.
+
+### Inheritance with abstract
+If you want to make this base bean as a template and not allow others to instantiate it, you can add an ‘abstract‘ attribute in the <bean> element. 
+
+If you try to instantiate it, you will encounter the following error message.
+
+`org.springframework.beans.factory.BeanIsAbstractException: 
+	Error creating bean with name 'BaseCustomerMalaysia': 
+	Bean definition is abstract`
+
+* **You are still allow to override the inherited value by specify the new value in the child bean.**
+
+## Dependency Injection
+* **Constructor-based dependency injection** : Constructor-based DI is accomplished when the container invokes a class constructor with a number of arguments, each representing a dependency on the other class.
+
+* **Setter-based dependency injection** : Setter-based DI is accomplished by the container calling setter methods on your beans after invoking a no-argument constructor or no-argument static factory method to instantiate your bean.
+
+### Constructor-based dependency injection
+* **Constructor arguments resolution** : index
+
+### Injecting Inner Beans
+* inner beans are beans that are defined within the scope of another bean. Thus, a <bean/> element inside the <property/> or <constructor-arg/> elements is called inner bean
