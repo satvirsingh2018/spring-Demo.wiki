@@ -14,16 +14,37 @@
 ## Core XML config:
 * file:///downloaded-location/spring-framework-5.1.3.RELEASE-dist/spring-framework-5.1.3.RELEASE/docs/spring-framework-reference/core.html#spring-core
 
-# Required Jars for Spring Core:
+## Required Jars for Spring Core:
 * core, beans, context, expression
 * commons-logging
 
 ## Sample Bean.xml
 
-`<?xml version="1.0" encoding="UTF-8"?>
-<beans xmlns="http://www.springframework.org/schema/beans"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://www.springframework.org/schema/beans
-        http://www.springframework.org/schema/beans/spring-beans.xsd">   
-</beans>`
 
+` <beans xmlns="http://www.springframework.org/schema/beans"`
+     `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"`
+     `xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd"></beans>`
+
+## Spring Bean
+Spring Bean is nothing special, any object in the Spring framework that we initialize through Spring container is called Spring Bean. Any normal Java POJO class can be a Spring Bean if it’s configured to be initialized via container by providing configuration metadata information.
+
+## Spring Bean Scopes
+* **Singleton** – Only one instance of the bean will be created for each container. This is the default scope for the spring beans. While using this scope, make sure bean doesn’t have shared instance variables otherwise it might lead to data inconsistency issues.
+* **Prototype** – A new instance will be created every time the bean is requested.
+* **Request** – This is same as prototype scope, however it’s meant to be used for web applications. A new instance of the bean will be created for each HTTP request.
+* **Session** – A new bean will be created for each HTTP session by the container.
+* **Global-session** – This is used to create global session beans for Portlet applications.
+
+## Spring Bean Configuration
+* **Annotation Based Configuration** – By using `@Service` or `@Component` annotations. Scope details can be provided with `@Scope` annotation.
+* **XML Based Configuration** – By creating Spring Configuration XML file to configure the beans. If you are using Spring MVC framework, the xml based configuration can be loaded automatically by writing some boiler plate code in web.xml file.
+* **Java Based Configuration** – Starting from Spring 3.0, we can configure Spring beans using java programs. Some important annotations used for java based configuration are `@Configuration`, `@ComponentScan` and `@Bean`.
+
+## Define setup and teardown for a bean
+**Class**
+1. InitializingBean 
+2. DisposableBean 
+
+**XML**
+1. init-method
+2. destroy-method
