@@ -127,3 +127,36 @@ Spring offers four types of collection configuration elements
 ### Injecting null and empty string values
 *  `<property name = "fieldValue" value = ""/>`
 * `<property name = "fieldValue"><null/></property>`
+
+### Spring Autowiring by Name
+In Spring, **“Autowiring by Name”** means, if the name of a bean is same as the name of other bean property, auto wire it.
+
+For example, if a “customer” bean exposes an “address” property, Spring will find the “address” bean in current container and wire it automatically. And if no matching found, just do nothing.
+
+With autowire by name enabled, you do not need to declares the property tag anymore. As long as the “address” bean is same name as the property of “customer” bean, which is “address”, Spring will wire it automatically.
+
+`<bean id="personAutoWire" class="com.bcone.demo.Men" autowire="byName">`
+### Spring Autowiring by Type
+In Spring, **“Autowiring by Type”** means, if data type of a bean is compatible with the data type of other bean property, auto wire it.
+
+For example, a “person” bean exposes a property with data type of “ability” class, Spring will find the bean with same data type of class “ability” and wire it automatically. And if no matching found, just do nothing.
+
+You can enable this feature via `autowire="byType"`
+
+`<bean id="personAutoWireByType" class="com.bcone.demo.Men" autowire="byType">`
+### Spring Autowiring by Constructor
+In Spring, **“Autowiring by Constructor”** is actually autowiring **by Type** in constructor argument. It means, if data type of a bean is same as the data type of other bean constructor argument, auto wire it.
+
+With **autowire by constructor enabled**, you can leave the constructor property unset. Spring will find the compatible data type and wire it automatcailly.
+
+`<bean id="idValue" class="classQualifiedName" autowire="constructor" />`
+### Spring - Annotation Based Configuration
+* **@Required Annotation** : The `@Required` annotation applies to bean property setter methods and it indicates that the affected bean property must be populated in XML configuration file at configuration time. Otherwise, the container throws a BeanInitializationException exception.
+
+Class: `org.springframework.beans.factory.annotation.Required`
+* **@Autowired Annotation** : The @Autowired annotation provides more fine-grained control over where and how autowiring should be accomplished. The @Autowired annotation can be used to autowire bean on the setter method just like @Required annotation, constructor, a property or methods with arbitrary names and/or multiple arguments.
+1. **@Autowired on Setter Methods** : You can use **@Autowired** annotation on setter methods to get rid of the <property> element in XML configuration file. When Spring finds an @Autowired annotation used with setter methods, it tries to perform **byType **autowiring on the method.
+1. **@Autowired on Properties** : You can use **@Autowired** annotation on properties to get rid of the setter methods. When you will pass values of autowired properties using <property> Spring will automatically assign those properties with the passed values or references.
+1.** @Autowired on Constructors** : You can apply **@Autowired** to constructors as well. A constructor **@Autowired** annotation indicates that the constructor should be autowired when creating the bean, even if no **<constructor-arg>** elements are used while configuring the bean in XML file.
+1. **@Autowired with (required = false) option** : By default, the `@Autowired `annotation implies the dependency is required similar to `@Required` annotation, however, you can turn off the default behavior by using **(required=false)** option with `@Autowired`.
+* **@Qualifier Annotation** : There may be a situation when you create more than one bean of the same type and want to wire only one of them with a property. In such cases, you can use the **@Qualifier** annotation along with **@Autowired** to remove the confusion by specifying which exact bean will be wired.
