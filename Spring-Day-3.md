@@ -12,6 +12,7 @@ Finally, servlet is garbage collected by the garbage collector of the JVM.
 1. init method is invoked.
 1. service method is invoked.
 1. destroy method is invoked.
+
 ![](https://www.javatpoint.com/images/servletlife.jpg)
 
 ### init() Method
